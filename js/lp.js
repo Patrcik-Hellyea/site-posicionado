@@ -96,6 +96,16 @@
     a.addEventListener('click', function () { dl.push({ event: 'whatsapp_clique', whatsapp_local: 'lp-site:' + a.dataset.wa }); });
   });
 
+  /* ---------- botões "Quero meu site" (levam ao formulário): conversão da campanha, 1 vez por visita ---------- */
+  var ctaEnviado = false;
+  document.querySelectorAll('[data-cta]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (ctaEnviado) return;
+      ctaEnviado = true;
+      dl.push({ event: 'cta_quero_site', cta_local: 'lp-site:' + a.dataset.cta });
+    });
+  });
+
   /* ---------- formulário ---------- */
   var form = document.getElementById('cform');
   if (!form) return;
