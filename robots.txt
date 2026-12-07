@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://site.hellyea.co/sitemap.xml
